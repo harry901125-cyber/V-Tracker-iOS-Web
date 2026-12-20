@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b9a5ff">
+<meta name="description" content="V-Tracker for iOS — 追蹤你喜愛的創作者。">
+<title>V-Tracker for iOS | 官方網站</title>
+
+<style>
+:root {
+  color-scheme: light dark;
+  --accent: #7954d1;
+  --bg: #f3efff;
+  --text: #201b30;
+  --muted: #716981;
+  --glass: rgba(255,255,255,.58);
+  --border: rgba(130,100,200,.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #b9a5ff;
+    --bg: #100d19;
+    --text: #f5f1ff;
+    --muted: #b5adca;
+    --glass: rgba(255,255,255,.07);
+    --border: rgba(255,255,255,.13);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 5%,
+      rgba(185,165,255,.28), transparent 45%),
+    radial-gradient(ellipse at 90% 35%,
+      rgba(160,110,255,.16), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+nav {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  max-width: 1050px;
+  margin: 12px auto;
+  padding: 15px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 28px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+.brand {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+select {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--glass);
+  color: var(--text);
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 10px 65px;
+}
+
+.app-icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 28px;
+  border-radius: 27px;
+  background: linear-gradient(145deg,#d0baff,#824bd9);
+  box-shadow: 0 15px 45px rgba(130,75,217,.3),
+    inset 0 1px 3px rgba(255,255,255,.8);
+  display: grid;
+  place-items: center;
+}
+
+.play {
+  width: 0;
+  height: 0;
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+  border-left: 30px solid white;
+  margin-left: 7px;
+}
+
+h1 {
+  font-size: clamp(40px,8vw,76px);
+  letter-spacing: -2px;
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+p {
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.version {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 18px;
+  color: var(--accent);
+  background: var(--glass);
+}
+
+.button {
+  display: inline-block;
+  margin: 18px 5px;
+  padding: 15px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg,#9569ed,#7042c8);
+  box-shadow: 0 8px 25px rgba(130,75,217,.25);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 18px;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 28px;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 8px 30px rgba(60,30,100,.06);
+}
+
+.feature-icon {
+  font-size: 32px;
+}
+
+section {
+  margin-bottom: 55px;
+}
+
+.compat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.compat-row:last-child {
+  border-bottom: none;
+}
+
+.status {
+  color: var(--accent);
+  text-align: right;
+}
+
+.download {
+  text-align: center;
+  padding: 45px 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  nav {
+    margin: 12px;
+  }
+
+  .hero {
+    padding-top: 55px;
+  }
+
+  .glass {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="brand">V-Tracker · iOS</div>
+
+  <select id="language" aria-label="Language">
+    <option value="zh-Hant">繁體中文</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="en">English</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+  </select>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="app-icon">
+    <div class="play"></div>
+  </div>
+
+  <span class="version">26.0.1 Alpha</span>
+
+  <h1>V-Tracker for iOS</h1>
+
+  <p data-i18n="subtitle">
+    追蹤你喜愛的創作者。
+  </p>
+
+  <p data-i18n="intro">
+    專為 iPhone 與 iPad 打造的 YouTube 訂閱追蹤工具。
+  </p>
+
+  <a class="button" href="#download" data-i18n="download">
+    下載資訊
+  </a>
+</section>
+
+<section>
+  <h2 data-i18n="features">核心功能</h2>
+
+  <div class="grid">
+
+    <article class="glass">
+      <div class="feature-icon">🔐</div>
+      <h3 data-i18n="google">Google 帳號登入</h3>
+      <p data-i18n="googleDesc">
+        透過 Google OAuth 安全授權。
+      </p>
+    </article>
+
+    <article class="glass">
+      <div class="feature-icon">▶️</div>
+      <h3 data-i18n="sync">YouTube 訂閱同步</h3>
+      <p data-i18n="syncDesc">
+        讀取並顯示你的訂閱頻道。
+      </p>
+    </article>
+
+    <article class="glass">
+      <div class="feature-icon">💎</div>
+      <h3>Liquid Glass</h3>
+      <p data-i18n="glassDesc">
+        iOS 26 以上支援原生液態玻璃介面。
+      </p>
+    </article>
+
+    <article class="glass">
+      <div class="feature-icon">📱</div>
+      <h3 data-i18n="adaptive">跨版本相容</h3>
+      <p data-i18n="adaptiveDesc">
+        舊版系統採用 SwiftUI 相容模式。
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <h2 data-i18n="compatibility">系統相容性</h2>
+
+  <div class="glass">
+
+    <div class="compat-row">
+      <strong>iOS / iPadOS 26+</strong>
+      <span class="status">Liquid Glass</span>
+    </div>
+
+    <div class="compat-row">
+      <strong>iOS / iPadOS 18</strong>
+      <span class="status" data-i18n="pending">
+        相容模式 · 待實測
+      </span>
+    </div>
+
+    <div class="compat-row">
+      <strong>iOS / iPadOS 17</strong>
+      <span class="status" data-i18n="legacy">
+        SwiftUI 相容模式
+      </span>
+    </div>
+
+    <div class="compat-row">
+      <strong>iOS / iPadOS 16 ↓</strong>
+      <span class="status" data-i18n="unsupported">
+        不支援
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<section id="download" class="glass download">
+  <h2 data-i18n="download">下載資訊</h2>
+
+  <span class="version">26.0.1 Alpha</span>
+
+  <p data-i18n="testing">
+    目前為內部測試版本，尚未開放公開下載。
+  </p>
+
+  <p data-i18n="minimum">
+    最低系統需求：iOS / iPadOS 17
+  </p>
+</section>
+
+<section class="glass">
+  <h2 data-i18n="platforms">其他平台</h2>
+
+  <p data-i18n="androidDesc">
+    V-Tracker 同時提供 Android 版本。
+  </p>
+
+  <a id="androidLink" class="button"
+     href="https://github.com/harry901125-cyber"
+     data-i18n="android">
+    Android 版本
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 V-Tracker</p>
+  <p data-i18n="disclaimer">
+    本專案為獨立開發，與 Apple 或 Google 無隸屬關係。
+  </p>
+</footer>
+
+<script>
+const translations = {
+  "zh-Hant": {
+    subtitle: "追蹤你喜愛的創作者。",
+    intro: "專為 iPhone 與 iPad 打造的 YouTube 訂閱追蹤工具。",
+    download: "下載資訊",
+    features: "核心功能",
+    google: "Google 帳號登入",
+    googleDesc: "透過 Google OAuth 安全授權。",
+    sync: "YouTube 訂閱同步",
+    syncDesc: "讀取並顯示你的訂閱頻道。",
+    glassDesc: "iOS 26 以上支援原生液態玻璃介面。",
+    adaptive: "跨版本相容",
+    adaptiveDesc: "舊版系統採用 SwiftUI 相容模式。",
+    compatibility: "系統相容性",
+    pending: "相容模式 · 待實測",
+    legacy: "SwiftUI 相容模式",
+    unsupported: "不支援",
+    testing: "目前為內部測試版本，尚未開放公開下載。",
+    minimum: "最低系統需求：iOS / iPadOS 17",
+    platforms: "其他平台",
+    androidDesc: "V-Tracker 同時提供 Android 版本。",
+    android: "Android 版本",
+    disclaimer: "本專案為獨立開發，與 Apple 或 Google 無隸屬關係。"
+  },
+
+  "zh-Hans": {
+    subtitle: "追踪你喜爱的创作者。",
+    intro: "专为 iPhone 和 iPad 打造的 YouTube 订阅追踪工具。",
+    download: "下载信息",
+    features: "核心功能",
+    google: "Google 账号登录",
+    googleDesc: "通过 Google OAuth 安全授权。",
+    sync: "YouTube 订阅同步",
+    syncDesc: "读取并显示你的订阅频道。",
+    glassDesc: "iOS 26 及以上支持原生液态玻璃界面。",
+    adaptive: "跨版本兼容",
+    adaptiveDesc: "旧版系统采用 SwiftUI 兼容模式。",
+    compatibility: "系统兼容性",
+    pending: "兼容模式 · 待实测",
+    legacy: "SwiftUI 兼容模式",
+    unsupported: "不支持",
+    testing: "目前为内部测试版本，尚未开放公开下载。",
+    minimum: "最低系统要求：iOS / iPadOS 17",
+    platforms: "其他平台",
+    androidDesc: "V-Tracker 同时提供 Android 版本。",
+    android: "Android 版本",
+    disclaimer: "本项目为独立开发，与 Apple 或 Google 无隶属关系。"
+  },
+
+  en: {
+    subtitle: "Follow your favorite creators.",
+    intro: "A YouTube subscription tracker for iPhone and iPad.",
+    download: "Download information",
+    features: "Core features",
+    google: "Google Sign-In",
+    googleDesc: "Secure authorization with Google OAuth.",
+    sync: "YouTube subscription sync",
+    syncDesc: "View your subscribed channels.",
+    glassDesc: "Native Liquid Glass on iOS 26 and later.",
+    adaptive: "Adaptive interface",
+    adaptiveDesc: "SwiftUI compatibility mode on older systems.",
+    compatibility: "Compatibility",
+    pending: "Compatibility mode · Testing pending",
+    legacy: "SwiftUI compatibility mode",
+    unsupported: "Unsupported",
+    testing: "Internal alpha testing. Public downloads are not yet available.",
+    minimum: "Requires iOS / iPadOS 17 or later.",
+    platforms: "Other platforms",
+    androidDesc: "V-Tracker is also available for Android.",
+    android: "Android version",
+    disclaimer: "An independent project not affiliated with Apple or Google."
+  },
+
+  ja: {
+    subtitle: "お気に入りのクリエイターを追跡。",
+    intro: "iPhone と iPad 向けの YouTube 登録チャンネル管理アプリ。",
+    download: "ダウンロード情報",
+    features: "主な機能",
+    google: "Google ログイン",
+    googleDesc: "Google OAuth による安全な認証。",
+    sync: "YouTube 登録チャンネル同期",
+    syncDesc: "登録チャンネルを取得して表示します。",
+    glassDesc: "iOS 26 以降で Liquid Glass に対応。",
+    adaptive: "互換インターフェース",
+    adaptiveDesc: "旧バージョンでは SwiftUI 互換モードを使用。",
+    compatibility: "対応システム",
+    pending: "互換モード・検証待ち",
+    legacy: "SwiftUI 互換モード",
+    unsupported: "非対応",
+    testing: "現在は内部テスト中です。一般公開はまだ行っていません。",
+    minimum: "iOS / iPadOS 17 以降が必要です。",
+    platforms: "その他のプラットフォーム",
+    androidDesc: "Android 版も提供しています。",
+    android: "Android 版",
+    disclaimer: "Apple や Google とは関係のない独立プロジェクトです。"
+  },
+
+  ko: {
+    subtitle: "좋아하는 크리에이터를 팔로우하세요.",
+    intro: "iPhone 및 iPad용 YouTube 구독 추적 앱입니다.",
+    download: "다운로드 정보",
+    features: "주요 기능",
+    google: "Google 로그인",
+    googleDesc: "Google OAuth를 통한 안전한 인증.",
+    sync: "YouTube 구독 동기화",
+    syncDesc: "구독한 채널을 불러와 표시합니다.",
+    glassDesc: "iOS 26 이상에서 Liquid Glass 지원.",
+    adaptive: "호환 인터페이스",
+    adaptiveDesc: "이전 시스템에서는 SwiftUI 호환 모드를 사용합니다.",
+    compatibility: "시스템 호환성",
+    pending: "호환 모드 · 테스트 예정",
+    legacy: "SwiftUI 호환 모드",
+    unsupported: "지원하지 않음",
+    testing: "현재 내부 테스트 중이며 공개 다운로드는 아직 제공되지 않습니다.",
+    minimum: "iOS / iPadOS 17 이상 필요.",
+    platforms: "다른 플랫폼",
+    androidDesc: "Android 버전도 제공됩니다.",
+    android: "Android 버전",
+    disclaimer: "Apple 또는 Google과 관련 없는 독립 프로젝트입니다."
+  }
+};
+
+const selector = document.getElementById("language");
+
+function changeLanguage(lang) {
+  const dictionary = translations[lang] || translations["zh-Hant"];
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+
+    if (dictionary[key]) {
+      element.textContent = dictionary[key];
+    }
+  });
+
+  selector.value = lang;
+
+  try {
+    localStorage.setItem("vtracker-ios-language", lang);
+  } catch (error) {}
+}
+
+let savedLanguage = "zh-Hant";
+
+try {
+  savedLanguage = localStorage.getItem("vtracker-ios-language")
+    || "zh-Hant";
+} catch (error) {}
+
+if (!translations[savedLanguage]) {
+  savedLanguage = "zh-Hant";
+}
+
+selector.addEventListener("change", event => {
+  changeLanguage(event.target.value);
+});
+
+changeLanguage(savedLanguage);
+</script>
+
+</body>
+</html>
