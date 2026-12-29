@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="V-Tracker iOS / iPadOS 官方網站">
+<title>V-Tracker for iOS</title>
+<style>
+:root{color-scheme:dark;--purple:#B9A5FF;--background:#100d1c;--glass:rgba(255,255,255,.08);--text:#fff;--secondary:#c5bfd5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at top,#39265e,transparent 65%),var(--background)}
+header{max-width:1000px;margin:auto;padding:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+select{margin-left:auto;padding:10px;border-radius:16px;border:1px solid #ffffff30;background:#292039;color:white}
+.home{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid #ffffff30;background:var(--glass);border-radius:16px;color:#dfd3ff;font-size:14px;font-weight:600;text-decoration:none}
+.home:hover{background:#b9a5ff30}
+.home:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+header > strong {white-space:nowrap}
+.header-clock {
+  display:grid;
+  grid-template-areas:"date format" "time format";
+  grid-template-columns:minmax(7.2rem,auto) auto;
+  align-items:center;
+  justify-items:center;
+  gap:2px 14px;
+  padding-inline-start:16px;
+  margin-inline-start:4px;
+  border-inline-start:1px solid #dfd3ff50;
+  white-space:nowrap;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums lining-nums;
+  line-height:1.15;
+}
+#calendar {grid-area:date;font-size:.875rem;font-weight:500;color:#d9cbff}
+.current-time {grid-area:time;display:flex;align-items:baseline;gap:6px}
+#period {font-size:.875rem;font-weight:600;color:#e3d6ff}
+#clock {font-size:1.125rem;font-weight:650;letter-spacing:.02em;color:var(--text)}
+#hour-format {
+  grid-area:format;
+  display:flex;
+  border-radius:15px;
+  border:1px solid #d6c1ff3d;
+  background:#120d2685;
+  padding:3px;
+}
+#hour-format label {position:relative;display:block;cursor:pointer;touch-action:manipulation}
+#hour-format input {position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;opacity:0}
+#hour-format label > span {
+  display:flex;align-items:center;justify-content:center;
+  border-radius:11px;width:3.1rem;height:36px;
+  font-size:.875rem;font-weight:650;color:#dbd1ef;
+}
+#hour-format input:checked + span {background:#c6afff;color:#26163c}
+#hour-format input:focus-visible + span {outline:2px solid white;outline-offset:1px}
+@media (hover:hover) {
+  #hour-format input:not(:checked):hover + span {background:#ffffff12;color:white}
+}
+@media (forced-colors:active) {
+  #hour-format input:checked + span {outline:2px solid Highlight}
+}
+.language-control {position:relative;display:flex;margin-inline-start:auto}
+.language-control > svg {display:none}
+#language {min-height:44px;font-size:.875rem}
+@media(max-width:840px){
+  header{padding:20px 14px;gap:8px}
+  .home{padding:0}
+  .home span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .header-clock{margin-inline-start:2px;padding-inline-start:10px}
+  #clock{font-size:1.0625rem}
+  #language{padding-inline:7px}
+}
+@media(max-width:610px) {
+  .header-clock {
+    grid-template-areas:"date format" "time time";
+    grid-template-columns:auto auto;
+    gap:3px 6px;
+  }
+  #hour-format {padding:2px;border-radius:10px}
+  #hour-format label > span {width:1.875rem;height:24px;border-radius:7px;font-size:.875rem}
+  #hour-format .unit {display:none}
+  #hour-format input{inset:-8px 0 auto;height:36px}
+  .current-time {gap:5px}
+  #clock{font-size:1.0625rem}
+  header{padding-block:16px}
+}
+@media(max-width:474px){
+  .language-control {
+    width:44px;height:44px;align-items:center;justify-content:center;
+    border-radius:16px;color:#dfd3ff;background:var(--glass);border:1px solid #ffffff30
+  }
+  .language-control > svg{display:block;pointer-events:none}
+  #language{position:absolute;inset:-1px;width:44px;height:44px;opacity:0;font-size:1rem}
+  .language-control:focus-within{outline:2px solid var(--purple);outline-offset:3px}
+}
+@media(max-width:419px){
+  header{padding-inline:9px;gap:6px}
+  .header-clock{padding-inline-start:7px;margin-inline-start:0;column-gap:4px}
+  header > strong{font-size:.9375rem}
+  #calendar{font-size:.8125rem}
+  #hour-format label > span{width:1.75rem}
+}
+@media(max-width:389px){
+  header{padding-inline:7px;gap:5px}
+  header > strong{font-size:.875rem}
+  .header-clock{padding-inline-start:5px}
+  #clock{font-size:1rem}
+  #period{font-size:.8125rem}
+}
+@media(max-width:369px){
+  header > strong span{display:block}
+  .header-clock{margin-inline-start:auto}
+}
+@media(max-width:349px){
+  header{padding-inline:4px;gap:3px}
+  .header-clock{padding-inline-start:0;border-inline-start:0;column-gap:3px}
+  #calendar{font-size:.78rem}
+  #hour-format label > span{width:1.625rem}
+  .current-time{gap:3px}
+  #clock{letter-spacing:0}
+}
+main{max-width:900px;margin:auto;padding:20px}
+.hero{text-align:center;padding:65px 20px}
+.logo{width:90px;height:90px;margin:auto;display:grid;place-items:center;border-radius:25px;background:linear-gradient(135deg,#B9A5FF,#8845d8);font-size:40px;box-shadow:0 12px 40px #9975ff50}
+h1{font-size:clamp(36px,8vw,64px);margin-bottom:12px}
+h2{margin-top:0}
+p{line-height:1.8;color:var(--secondary)}
+.glass{padding:28px;margin-bottom:24px;border-radius:28px;background:var(--glass);border:1px solid #ffffff25;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);box-shadow:0 10px 40px #00000020}
+.button{display:inline-block;padding:15px 28px;margin:8px;border-radius:30px;background:var(--purple);color:#211536;text-decoration:none;font-weight:bold;transition:.2s}
+.button:hover{transform:translateY(-3px);background:#d4c7ff}
+.version{display:inline-block;padding:8px 18px;border-radius:30px;background:#b9a5ff25;color:var(--purple)}
+.compatibility{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 0;border-bottom:1px solid #ffffff15}
+.status{color:var(--purple);text-align:right}
+.center{text-align:center}
+footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="https://harry901125-cyber.github.io/" title="返回官方首頁">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    <span data-i18n="home">返回官方首頁</span>
+  </a>
+  <strong>V-Tracker <span>iOS</span></strong>
+  <div class="header-clock">
+    <time id="calendar"></time>
+    <div class="current-time" aria-live="off">
+      <span id="period" hidden></span>
+      <time id="clock"></time>
+    </div>
+    <div id="hour-format" role="radiogroup" aria-label="時間格式">
+      <label>
+        <input type="radio" name="clock-format" value="12" aria-label="12 小時制">
+        <span>12<span class="unit">H</span></span>
+      </label>
+      <label>
+        <input type="radio" name="clock-format" value="24" aria-label="24 小時制" checked>
+        <span>24<span class="unit">H</span></span>
+      </label>
+    </div>
+  </div>
+  <div class="language-control">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M2.75 12h18.5"/>
+    </svg>
+    <select id="language" aria-label="Language">
+      <option value="zh">繁體中文</option>
+      <option value="cn">简体中文</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+    </select>
+  </div>
+</header>
+<script>
+(() => {
+  'use strict';
+  const calendar = document.getElementById('calendar');
+  const clock = document.getElementById('clock');
+  const period = document.getElementById('period');
+  const picker = document.getElementById('hour-format');
+  const options = picker.querySelectorAll('input');
+  const language = document.getElementById('language');
+  const storageKey = 'vtrackerClockFormat';
+  const two = n => String(n).padStart(2, '0');
+  const starts = [0, 5, 7, 11, 13, 17, 19, 22];
+  const labels = {
+    zh: ['凌晨', '清晨', '早上', '中午', '午後', '傍晚', '晚上', '深夜'],
+    cn: ['凌晨', '清晨', '早上', '中午', '午后', '傍晚', '晚上', '深夜'],
+    en: ['Late night', 'Dawn', 'Morning', 'Midday', 'Afternoon', 'Dusk', 'Evening', 'Night'],
+    ja: ['未明', '早朝', '朝', '昼', '昼過ぎ', '夕方', '夜', '深夜'],
+    ko: ['새벽', '이른 아침', '아침', '한낮', '낮', '해질녘', '저녁', '밤']
+  };
+  const controls = {
+    zh: ['時間格式', '12 小時制', '24 小時制'],
+    cn: ['时间格式', '12 小时制', '24 小时制'],
+    en: ['Time format', '12-hour clock', '24-hour clock'],
+    ja: ['時刻の表示', '12時間表示', '24時間表示'],
+    ko: ['시간 표시 방식', '12시간제', '24시간제']
+  };
+  let mode = '24';
+  let nextTick;
+  try { if (localStorage.getItem(storageKey) === '12') mode = '12'; } catch {}
+
+  function update() {
+    clearTimeout(nextTick);
+    if (document.hidden) return;
+    const now = new Date();
+    const date = [now.getFullYear(), two(now.getMonth() + 1), two(now.getDate())];
+    const isoDate = date.join('-');
+    if (calendar.dateTime !== isoDate) {
+      calendar.dateTime = isoDate;
+      calendar.textContent = date.join('/');
+    }
+
+    const hour = now.getHours();
+    const tail = ':' + two(now.getMinutes()) + ':' + two(now.getSeconds());
+    const twelve = mode === '12';
+    const displayTime = (twelve ? (hour % 12 || 12) : two(hour)) + tail;
+    // Choose the day part before converting the hour so midnight and noon stay distinct.
+    let part = starts.length - 1;
+    while (hour < starts[part]) part--;
+    const text = twelve ? (labels[language.value] || labels.zh)[part] : '';
+    if (period.textContent !== text) period.textContent = text;
+    const hidePeriod = !twelve;
+    if (period.hidden !== hidePeriod) period.hidden = hidePeriod;
+    clock.dateTime = two(hour) + tail;
+    if (clock.textContent !== displayTime) clock.textContent = displayTime;
+    nextTick = setTimeout(update, 1000 - now.getMilliseconds());
+  }
+
+  function syncControls() {
+    const names = controls[language.value] || controls.zh;
+    picker.setAttribute('aria-label', names[0]);
+    options.forEach((option, i) => {
+      option.checked = option.value === mode;
+      option.setAttribute('aria-label', names[i + 1]);
+      option.parentElement.title = names[i + 1];
+    });
+    update();
+  }
+
+  picker.addEventListener('change', event => {
+    mode = event.target.value;
+    try { localStorage.setItem(storageKey, mode); } catch {}
+    update();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === storageKey || event.key === null) {
+      mode = event.newValue === '12' ? '12' : '24';
+      syncControls();
+    }
+  });
+  document.addEventListener('vtrackerlanguagechange', syncControls);
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pageshow', syncControls);
+  window.addEventListener('focus', update);
+  syncControls();
+})();
+</script>
+<main>
+<section class="hero">
+  <div class="logo">▶</div>
+  <h1>V-Tracker</h1>
+  <p data-i18n="subtitle">追蹤你喜愛的創作者</p>
+  <span class="version">26.0.1 Alpha</span>
+  <p>iOS / iPadOS</p>
+  <a href="#download" class="button" data-i18n="download">下載資訊</a>
+</section>
+<section class="glass">
+  <h2 data-i18n="features">主要功能</h2>
+  <p data-i18n="feature1">Google 帳號登入</p>
+  <p data-i18n="feature2">YouTube 訂閱同步</p>
+  <p data-i18n="feature3">支援 iPhone 與 iPad</p>
+  <p data-i18n="feature4">原生 SwiftUI 介面</p>
+</section>
+<section class="glass">
+  <h2 data-i18n="compatibility">系統相容性</h2>
+  <div class="compatibility"><strong>iOS / iPadOS 26+</strong><span class="status" data-i18n="glass">Liquid Glass</span></div>
+  <div class="compatibility"><strong>iOS / iPadOS 17–18</strong><span class="status" data-i18n="legacy">SwiftUI 相容模式</span></div>
+  <div class="compatibility"><strong>iOS / iPadOS 16 ↓</strong><span class="status" data-i18n="unsupported">不支援</span></div>
+</section>
+<section id="download" class="glass center">
+  <h2 data-i18n="download">下載資訊</h2>
+  <span class="version">26.0.1 Alpha</span>
+  <p data-i18n="testing">目前為內部測試版本，尚未開放公開下載。</p>
+  <p data-i18n="minimum">最低系統需求：iOS / iPadOS 17</p>
+</section>
+<section class="glass center">
+  <h2 data-i18n="platforms">其他平台</h2>
+  <p data-i18n="androidDesc">V-Tracker 同時提供 Android 版本。</p>
+  <a id="androidLink" class="button" href="https://harry901125-cyber.github.io/VTracker-Web/" data-i18n="android">Android 版本</a>
+</section>
+</main>
+<footer>© 2026 V-Tracker · iOS / iPadOS</footer>
+<script>
+const translations = {
+  "zh": {
+    "home": "返回官方首頁",
+    "subtitle": "追蹤你喜愛的創作者",
+    "download": "下載資訊",
+    "features": "主要功能",
+    "feature1": "Google 帳號登入",
+    "feature2": "YouTube 訂閱同步",
+    "feature3": "支援 iPhone 與 iPad",
+    "feature4": "原生 SwiftUI 介面",
+    "compatibility": "系統相容性",
+    "glass": "Liquid Glass",
+    "legacy": "SwiftUI 相容模式",
+    "unsupported": "不支援",
+    "testing": "目前為內部測試版本，尚未開放公開下載。",
+    "minimum": "最低系統需求：iOS / iPadOS 17",
+    "platforms": "其他平台",
+    "androidDesc": "V-Tracker 同時提供 Android 版本。",
+    "android": "Android 版本"
+  },
+  "cn": {
+    "home": "返回官网首页",
+    "subtitle": "追踪你喜爱的创作者",
+    "download": "下载信息",
+    "features": "主要功能",
+    "feature1": "Google 账号登录",
+    "feature2": "YouTube 订阅同步",
+    "feature3": "支持 iPhone 与 iPad",
+    "feature4": "原生 SwiftUI 界面",
+    "compatibility": "系统兼容性",
+    "glass": "Liquid Glass",
+    "legacy": "SwiftUI 兼容模式",
+    "unsupported": "不支持",
+    "testing": "目前为内部测试版本，尚未开放公开下载。",
+    "minimum": "最低系统要求：iOS / iPadOS 17",
+    "platforms": "其他平台",
+    "androidDesc": "V-Tracker 同时提供 Android 版本。",
+    "android": "Android 版本"
+  },
+  "en": {
+    "home": "Back to official homepage",
+    "subtitle": "Follow your favorite creators",
+    "download": "Download",
+    "features": "Features",
+    "feature1": "Google Sign-In",
+    "feature2": "YouTube subscription sync",
+    "feature3": "iPhone and iPad support",
+    "feature4": "Native SwiftUI interface",
+    "compatibility": "Compatibility",
+    "glass": "Liquid Glass",
+    "legacy": "SwiftUI Compatibility Mode",
+    "unsupported": "Unsupported",
+    "testing": "Internal testing only. Public download is unavailable.",
+    "minimum": "Requires iOS / iPadOS 17 or later",
+    "platforms": "Other Platforms",
+    "androidDesc": "V-Tracker is also available for Android.",
+    "android": "Android Version"
+  },
+  "ja": {
+    "home": "公式サイトへ戻る",
+    "subtitle": "お気に入りのクリエイターを追跡",
+    "download": "ダウンロード",
+    "features": "主な機能",
+    "feature1": "Google ログイン",
+    "feature2": "YouTube 登録チャンネル同期",
+    "feature3": "iPhone・iPad 対応",
+    "feature4": "ネイティブ SwiftUI",
+    "compatibility": "システム互換性",
+    "glass": "Liquid Glass",
+    "legacy": "SwiftUI 互換モード",
+    "unsupported": "非対応",
+    "testing": "現在は内部テスト版です。",
+    "minimum": "iOS / iPadOS 17 以降が必要",
+    "platforms": "その他のプラットフォーム",
+    "androidDesc": "Android 版も提供しています。",
+    "android": "Android 版"
+  },
+  "ko": {
+    "home": "공식 홈페이지로 돌아가기",
+    "subtitle": "좋아하는 크리에이터를 추적하세요",
+    "download": "다운로드",
+    "features": "주요 기능",
+    "feature1": "Google 로그인",
+    "feature2": "YouTube 구독 동기화",
+    "feature3": "iPhone 및 iPad 지원",
+    "feature4": "네이티브 SwiftUI",
+    "compatibility": "시스템 호환성",
+    "glass": "Liquid Glass",
+    "legacy": "SwiftUI 호환 모드",
+    "unsupported": "지원하지 않음",
+    "testing": "현재 내부 테스트 버전입니다.",
+    "minimum": "iOS / iPadOS 17 이상 필요",
+    "platforms": "다른 플랫폼",
+    "androidDesc": "Android 버전도 제공됩니다.",
+    "android": "Android 버전"
+  }
+};
+const languageSelect = document.getElementById("language");
+function changeLanguage(lang) {
+  const selected = translations[lang] || translations.zh;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    element.textContent = selected[element.dataset.i18n];
+  });
+  document.querySelector(".home").title = selected.home;
+  document.documentElement.lang = ({zh:"zh-Hant",cn:"zh-Hans",en:"en",ja:"ja",ko:"ko"})[lang] || "zh-Hant";
+  document.dispatchEvent(new Event("vtrackerlanguagechange"));
+  try { localStorage.setItem("vtrackerLanguage",lang); } catch {}
+}
+languageSelect.addEventListener("change",function(){changeLanguage(this.value)});
+let savedLanguage = "zh";
+try { savedLanguage = localStorage.getItem("vtrackerLanguage") || "zh"; } catch {}
+languageSelect.value = Object.keys(translations).includes(savedLanguage) ? savedLanguage : "zh";
+changeLanguage(languageSelect.value);
+</script>
+</body>
+</html>
