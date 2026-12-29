@@ -14,14 +14,14 @@ header {
   margin:auto;
   padding:24px;
   display:grid;
-  /* Equal side tracks keep the time aligned with the logo. */
+  /* Keep the desktop clock aligned with the logo when both sides fit. */
   grid-template-columns:minmax(min-content,1fr) max-content minmax(min-content,1fr);
   gap:12px;
   align-items:center;
 }
 .header-brand,.header-actions {display:flex;align-items:center;gap:inherit}
 .header-brand strong {line-height:1.18}
-.header-brand strong span,.home {white-space:nowrap}
+.header-brand strong,.home {white-space:nowrap}
 .header-brand .home {flex-shrink:0}
 .header-actions {justify-content:space-between}
 select{margin-left:auto;padding:10px;border-radius:16px;border:1px solid #ffffff30;background:#292039;color:white}
@@ -100,8 +100,9 @@ select{margin-left:auto;padding:10px;border-radius:16px;border:1px solid #ffffff
 }
 @media(max-width:43.75em),(pointer:coarse) and (max-height:500px) {
   #hour-format {display:none}
-  header {padding-block:16px}
-  #clock-toggle{min-width:0;padding-inline:0}
+  /* Center the clock in the space between the full title and language control. */
+  header {padding-block:16px;grid-template-columns:max-content 1fr max-content}
+  #clock-toggle{justify-self:center;min-width:0;padding-inline:0}
   .clock-meta{font-size:.8125rem;gap:5px}
   #zone::before{margin-inline-end:5px}
   #clock{font-size:1.0625rem}
@@ -128,11 +129,7 @@ select{margin-left:auto;padding:10px;border-radius:16px;border:1px solid #ffffff
   .clock-meta{font-size:.75rem}
   #zone::before{margin-inline-end:4px}
 }
-/* Reserve room for longer English day parts without shifting on a format change. */
-@media (max-width:23.9375em) {
-  header:lang(en) {grid-template-columns:1fr auto;padding:10px 10px 4px;row-gap:4px}
-  header:lang(en) #clock-toggle {grid-row:2;grid-column:1 / -1;justify-self:center}
-}
+/* Leave the title intact and give the clock its own row on very small screens. */
 @media (max-width:22.4375em) {
   header {grid-template-columns:1fr auto;padding:10px 10px 4px;row-gap:4px}
   #clock-toggle {grid-row:2;grid-column:1 / -1;justify-self:center}
@@ -160,7 +157,7 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
       <span data-i18n="home">返回官方首頁</span>
     </a>
-    <strong><span>V-Tracker</span> iOS</strong>
+    <strong>V-Tracker iOS</strong>
   </div>
   <button type="button" id="clock-toggle" aria-live="off">
     <span class="clock-face">
