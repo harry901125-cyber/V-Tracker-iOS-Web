@@ -50,7 +50,9 @@ header > strong {white-space:nowrap}
   -webkit-tap-highlight-color:transparent;
 }
 #clock-toggle:focus-visible {outline:2px solid #dacdff;outline-offset:3px}
-#clock-toggle:active {background:#d8caff1c}
+/* Touch browsers can keep :hover after a tap. Only the text reacts to a press. */
+#clock-toggle:active .clock-meta {color:#fff}
+#clock-toggle:active .current-time {text-shadow:0 0 8px #d8caff80}
 .clock-meta,.current-time {display:flex;align-items:baseline;justify-content:center;gap:6px}
 .clock-meta {align-items:center;font-size:.8125rem;font-weight:500;color:rgb(255 255 255 / 66%)}
 #zone {font-size:.75rem;letter-spacing:.01em}
@@ -74,7 +76,7 @@ header > strong {white-space:nowrap}
 #hour-format input:checked + span {color:white;background:#d9c6ff2e;font-weight:650}
 #hour-format input:focus-visible + span {outline:2px solid white;outline-offset:1px}
 @media(hover:hover){
-  #hour-format input:not(:checked):hover + span, #clock-toggle:hover {background:#ffffff0e;color:white}
+  #hour-format input:not(:checked):hover + span {background:#ffffff0e;color:white}
 }
 @media(forced-colors:active){
   #hour-format input:checked + span {outline:2px solid Highlight}
