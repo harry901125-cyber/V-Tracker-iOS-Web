@@ -9,19 +9,26 @@
 :root{color-scheme:dark;--purple:#B9A5FF;--background:#100d1c;--glass:rgba(255,255,255,.08);--text:#fff;--secondary:#c5bfd5}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at top,#39265e,transparent 65%),var(--background)}
-header{max-width:1000px;margin:auto;padding:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header {
+  max-width:1000px;
+  margin:auto;
+  padding:24px;
+  display:grid;
+  /* Equal side tracks keep the time aligned with the logo. */
+  grid-template-columns:minmax(min-content,1fr) max-content minmax(min-content,1fr);
+  gap:12px;
+  align-items:center;
+}
+.header-brand,.header-actions {display:flex;align-items:center;gap:inherit}
+.header-brand strong {line-height:1.18}
+.header-brand strong span,.home {white-space:nowrap}
+.header-brand .home {flex-shrink:0}
+.header-actions {justify-content:space-between}
 select{margin-left:auto;padding:10px;border-radius:16px;border:1px solid #ffffff30;background:#292039;color:white}
 .home{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid #ffffff30;background:var(--glass);border-radius:16px;color:#dfd3ff;font-size:14px;font-weight:600;text-decoration:none}
 .home:hover{background:#b9a5ff30}
 .home:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
-header > strong {white-space:nowrap}
-.header-clock {
-  display:flex;
-  align-items:center;
-  gap:1rem;
-  padding-inline-start:16px;
-  margin-inline-start:4px;
-  border-inline-start:1px solid #dfd3ff45;
+#clock-toggle,#hour-format {
   white-space:nowrap;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   font-variant-numeric:tabular-nums lining-nums;
@@ -30,24 +37,25 @@ header > strong {white-space:nowrap}
 }
 #clock-toggle {
   display:grid;
-  align-content:center;
-  justify-items:center;
+  place-items:center;
   min-height:46px;
   min-width:8.5rem;
-  row-gap:3px;
   border:0;
   background:transparent;
   border-radius:10px;
   padding:2px 3px;
-  font:inherit;
-  font-variant-numeric:tabular-nums lining-nums;
-  font-feature-settings:"tnum" 1;
+  font-size:1rem;
   color:white;
   -webkit-appearance:none;
   appearance:none;
   cursor:pointer;
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
+}
+.clock-face {display:grid;justify-items:center;row-gap:3px}
+@media (prefers-reduced-motion:no-preference) {
+  /* Scale the label only. The whole button remains tappable. */
+  #clock-toggle:active .clock-face {transform:scale(.96)}
 }
 #clock-toggle:focus-visible {outline:2px solid #dacdff;outline-offset:3px}
 /* Touch browsers can keep :hover after a tap. Only the text reacts to a press. */
@@ -84,23 +92,21 @@ header > strong {white-space:nowrap}
 .language-control {position:relative;display:flex;margin-inline-start:auto}
 .language-control > svg {display:none}
 #language {min-height:44px;font-size:.875rem}
-@media(max-width:850px){
+@media(max-width:57em){
   header{padding:18px 14px;gap:8px}
   .home{padding:0}
   .home span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-  .header-clock{padding-inline-start:10px;gap:10px}
   #language{padding-inline:7px}
 }
-@media(max-width:700px),(pointer:coarse) and (max-height:500px) {
+@media(max-width:43.75em),(pointer:coarse) and (max-height:500px) {
   #hour-format {display:none}
   header {padding-block:16px}
-  .header-clock{padding-inline-start:0;border:0;margin-inline-start:auto}
   #clock-toggle{min-width:0;padding-inline:0}
   .clock-meta{font-size:.8125rem;gap:5px}
   #zone::before{margin-inline-end:5px}
   #clock{font-size:1.0625rem}
 }
-@media(max-width:469px){
+@media(max-width:29.375em){
   .language-control {
     width:44px;height:44px;align-items:center;justify-content:center;
     border-radius:16px;color:#dfd3ff;background:var(--glass);border:1px solid #ffffff30
@@ -109,23 +115,27 @@ header > strong {white-space:nowrap}
   #language{position:absolute;inset:-1px;width:44px;height:44px;opacity:0;font-size:1rem}
   .language-control:focus-within{outline:2px solid var(--purple);outline-offset:3px}
 }
-@media(max-width:429px){
+@media(max-width:26.875em){
   header{padding-inline:10px;gap:6px}
-  header > strong{font-size:.9375rem}
+  .header-brand strong{font-size:.9375rem}
 }
-@media(max-width:389px) {
-  header{padding-inline:7px;gap:5px}
-  header > strong{font-size:.875rem}
+@media(max-width:25.6875em) {
+  header{padding-inline:6px;gap:5px}
+  .header-brand strong{font-size:.875rem;letter-spacing:-.012em}
   #clock{font-size:1rem}
   #period{font-size:.8125rem}
   .clock-meta,.current-time{gap:4px}
   .clock-meta{font-size:.75rem}
   #zone::before{margin-inline-end:4px}
 }
-@media(max-width:359px) {
-  header{padding-inline:5px;gap:4px}
-  header > strong span{display:block}
-  #clock{letter-spacing:0}
+/* Reserve room for longer English day parts without shifting on a format change. */
+@media (max-width:23.9375em) {
+  header:lang(en) {grid-template-columns:1fr auto;padding:10px 10px 4px;row-gap:4px}
+  header:lang(en) #clock-toggle {grid-row:2;grid-column:1 / -1;justify-self:center}
+}
+@media (max-width:22.4375em) {
+  header {grid-template-columns:1fr auto;padding:10px 10px 4px;row-gap:4px}
+  #clock-toggle {grid-row:2;grid-column:1 / -1;justify-self:center}
 }
 main{max-width:900px;margin:auto;padding:20px}
 .hero{text-align:center;padding:65px 20px}
@@ -145,19 +155,23 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
 </head>
 <body>
 <header>
-  <a class="home" href="https://harry901125-cyber.github.io/" title="返回官方首頁">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-    <span data-i18n="home">返回官方首頁</span>
-  </a>
-  <strong>V-Tracker <span>iOS</span></strong>
-  <div class="header-clock">
-    <button type="button" id="clock-toggle" aria-live="off">
+  <div class="header-brand">
+    <a class="home" href="https://harry901125-cyber.github.io/" title="返回官方首頁">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      <span data-i18n="home">返回官方首頁</span>
+    </a>
+    <strong><span>V-Tracker</span> iOS</strong>
+  </div>
+  <button type="button" id="clock-toggle" aria-live="off">
+    <span class="clock-face">
       <span class="clock-meta"><time id="calendar"></time><span id="zone"></span></span>
       <span class="current-time">
         <span id="period" hidden></span>
         <time id="clock"></time>
       </span>
-    </button>
+    </span>
+  </button>
+  <div class="header-actions">
     <div id="hour-format" role="radiogroup" aria-label="時間格式">
       <label>
         <input type="radio" name="clock-format" value="12" aria-label="12 小時制">
@@ -168,18 +182,18 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
         <span>24<span class="unit">H</span></span>
       </label>
     </div>
-  </div>
-  <div class="language-control">
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M2.75 12h18.5"/>
-    </svg>
-    <select id="language" aria-label="Language">
-      <option value="zh">繁體中文</option>
-      <option value="cn">简体中文</option>
-      <option value="en">English</option>
-      <option value="ja">日本語</option>
-      <option value="ko">한국어</option>
-    </select>
+    <div class="language-control">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M2.75 12h18.5"/>
+      </svg>
+      <select id="language" aria-label="Language">
+        <option value="zh">繁體中文</option>
+        <option value="cn">简体中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+    </div>
   </div>
 </header>
 <script>
@@ -189,6 +203,7 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
   const clock = document.getElementById('clock');
   const period = document.getElementById('period');
   const toggle = document.getElementById('clock-toggle');
+  const face = toggle.querySelector('.clock-face');
   const zone = document.getElementById('zone');
   const picker = document.getElementById('hour-format');
   const options = picker.querySelectorAll('input');
@@ -214,6 +229,7 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
     zh: '點一下切換成', cn: '点一下切换到', en: 'Switch to',
     ja: 'タップして切り替え', ko: '탭해서 전환'
   };
+  let zoneInfo = '';
   let previousOffset;
   let previousZoneCheck;
 
@@ -230,7 +246,8 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
     try { name = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
     const label = name === 'Asia/Tokyo' && offset === 540 ? 'JST' : utc;
     if (zone.textContent !== label) zone.textContent = label;
-    zone.title = name ? name + ' · ' + utc : utc;
+    zoneInfo = name ? name + ' · ' + utc : utc;
+    zone.title = zoneInfo + ' — ' + toggle.title;
     zone.setAttribute('aria-label', label === 'JST' ? label + ' ' + utc : utc);
   }
 
@@ -271,6 +288,7 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
     const nextMode = names[mode === '12' ? 2 : 1];
     toggle.title = (switchHint[language.value] || switchHint.zh) + ' ' + nextMode;
     toggle.setAttribute('aria-description', toggle.title);
+    zone.title = zoneInfo + ' — ' + toggle.title;
     picker.setAttribute('aria-label', names[0]);
     options.forEach((option, i) => {
       option.checked = option.value === mode;
@@ -286,7 +304,14 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
     syncControls();
   }
 
-  toggle.addEventListener('click', () => selectMode(mode === '12' ? '24' : '12'));
+  toggle.addEventListener('click', () => {
+    selectMode(mode === '12' ? '24' : '12');
+    // Even a tap shorter than one frame gets a visible release.
+    if (face.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      face.animate([{transform:'scale(.96)'}, {transform:'scale(1)'}],
+        {duration:150, easing:'ease-out'});
+    }
+  });
   picker.addEventListener('change', event => selectMode(event.target.value));
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) {
