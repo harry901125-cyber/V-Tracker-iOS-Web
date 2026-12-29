@@ -16,73 +16,89 @@ select{margin-left:auto;padding:10px;border-radius:16px;border:1px solid #ffffff
 .home:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 header > strong {white-space:nowrap}
 .header-clock {
-  display:grid;
-  grid-template-areas:"date format" "time format";
-  grid-template-columns:minmax(7.2rem,auto) auto;
+  display:flex;
   align-items:center;
-  justify-items:center;
-  gap:2px 14px;
+  gap:1rem;
   padding-inline-start:16px;
   margin-inline-start:4px;
-  border-inline-start:1px solid #dfd3ff50;
+  border-inline-start:1px solid #dfd3ff45;
   white-space:nowrap;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   font-variant-numeric:tabular-nums lining-nums;
-  line-height:1.15;
+  font-feature-settings:"tnum" 1;
+  line-height:1.2;
 }
-#calendar {grid-area:date;font-size:.875rem;font-weight:500;color:#d9cbff}
-.current-time {grid-area:time;display:flex;align-items:baseline;gap:6px}
-#period {font-size:.875rem;font-weight:600;color:#e3d6ff}
-#clock {font-size:1.125rem;font-weight:650;letter-spacing:.02em;color:var(--text)}
+#clock-toggle {
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  min-height:46px;
+  min-width:8.5rem;
+  row-gap:3px;
+  border:0;
+  background:transparent;
+  border-radius:10px;
+  padding:2px 3px;
+  font:inherit;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1;
+  color:white;
+  -webkit-appearance:none;
+  appearance:none;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#clock-toggle:focus-visible {outline:2px solid #dacdff;outline-offset:3px}
+#clock-toggle:active {background:#d8caff1c}
+.clock-meta,.current-time {display:flex;align-items:baseline;justify-content:center;gap:6px}
+.clock-meta {align-items:center;font-size:.8125rem;font-weight:500;color:rgb(255 255 255 / 66%)}
+#zone {font-size:.75rem;letter-spacing:.01em}
+#zone::before {content:"";display:inline-block;vertical-align:middle;width:3px;height:3px;margin-inline-end:6px;border-radius:50%;background:currentColor;opacity:.7}
+#period {font-size:.875rem;font-weight:550;color:#f2edff}
+#clock {font-size:1.125rem;font-weight:650;letter-spacing:.015em;color:#fff}
 #hour-format {
-  grid-area:format;
   display:flex;
-  border-radius:15px;
-  border:1px solid #d6c1ff3d;
-  background:#120d2685;
   padding:3px;
+  border-radius:14px;
+  background:#130d253b;
+  box-shadow:inset 0 0 0 1px #d6c1ff38;
 }
 #hour-format label {position:relative;display:block;cursor:pointer;touch-action:manipulation}
 #hour-format input {position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;opacity:0}
 #hour-format label > span {
   display:flex;align-items:center;justify-content:center;
-  border-radius:11px;width:3.1rem;height:36px;
-  font-size:.875rem;font-weight:650;color:#dbd1ef;
+  border-radius:11px;width:3rem;height:38px;
+  font-size:.875rem;font-weight:550;color:#c5bed7;
 }
-#hour-format input:checked + span {background:#c6afff;color:#26163c}
+#hour-format input:checked + span {color:white;background:#d9c6ff2e;font-weight:650}
 #hour-format input:focus-visible + span {outline:2px solid white;outline-offset:1px}
-@media (hover:hover) {
-  #hour-format input:not(:checked):hover + span {background:#ffffff12;color:white}
+@media(hover:hover){
+  #hour-format input:not(:checked):hover + span, #clock-toggle:hover {background:#ffffff0e;color:white}
 }
-@media (forced-colors:active) {
+@media(forced-colors:active){
   #hour-format input:checked + span {outline:2px solid Highlight}
 }
 .language-control {position:relative;display:flex;margin-inline-start:auto}
 .language-control > svg {display:none}
 #language {min-height:44px;font-size:.875rem}
-@media(max-width:840px){
-  header{padding:20px 14px;gap:8px}
+@media(max-width:850px){
+  header{padding:18px 14px;gap:8px}
   .home{padding:0}
   .home span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-  .header-clock{margin-inline-start:2px;padding-inline-start:10px}
-  #clock{font-size:1.0625rem}
+  .header-clock{padding-inline-start:10px;gap:10px}
   #language{padding-inline:7px}
 }
-@media(max-width:610px) {
-  .header-clock {
-    grid-template-areas:"date format" "time time";
-    grid-template-columns:auto auto;
-    gap:3px 6px;
-  }
-  #hour-format {padding:2px;border-radius:10px}
-  #hour-format label > span {width:1.875rem;height:24px;border-radius:7px;font-size:.875rem}
-  #hour-format .unit {display:none}
-  #hour-format input{inset:-8px 0 auto;height:36px}
-  .current-time {gap:5px}
+@media(max-width:700px),(pointer:coarse) and (max-height:500px) {
+  #hour-format {display:none}
+  header {padding-block:16px}
+  .header-clock{padding-inline-start:0;border:0;margin-inline-start:auto}
+  #clock-toggle{min-width:0;padding-inline:0}
+  .clock-meta{font-size:.8125rem;gap:5px}
+  #zone::before{margin-inline-end:5px}
   #clock{font-size:1.0625rem}
-  header{padding-block:16px}
 }
-@media(max-width:474px){
+@media(max-width:469px){
   .language-control {
     width:44px;height:44px;align-items:center;justify-content:center;
     border-radius:16px;color:#dfd3ff;background:var(--glass);border:1px solid #ffffff30
@@ -91,30 +107,22 @@ header > strong {white-space:nowrap}
   #language{position:absolute;inset:-1px;width:44px;height:44px;opacity:0;font-size:1rem}
   .language-control:focus-within{outline:2px solid var(--purple);outline-offset:3px}
 }
-@media(max-width:419px){
-  header{padding-inline:9px;gap:6px}
-  .header-clock{padding-inline-start:7px;margin-inline-start:0;column-gap:4px}
+@media(max-width:429px){
+  header{padding-inline:10px;gap:6px}
   header > strong{font-size:.9375rem}
-  #calendar{font-size:.8125rem}
-  #hour-format label > span{width:1.75rem}
 }
-@media(max-width:389px){
+@media(max-width:389px) {
   header{padding-inline:7px;gap:5px}
   header > strong{font-size:.875rem}
-  .header-clock{padding-inline-start:5px}
   #clock{font-size:1rem}
   #period{font-size:.8125rem}
+  .clock-meta,.current-time{gap:4px}
+  .clock-meta{font-size:.75rem}
+  #zone::before{margin-inline-end:4px}
 }
-@media(max-width:369px){
+@media(max-width:359px) {
+  header{padding-inline:5px;gap:4px}
   header > strong span{display:block}
-  .header-clock{margin-inline-start:auto}
-}
-@media(max-width:349px){
-  header{padding-inline:4px;gap:3px}
-  .header-clock{padding-inline-start:0;border-inline-start:0;column-gap:3px}
-  #calendar{font-size:.78rem}
-  #hour-format label > span{width:1.625rem}
-  .current-time{gap:3px}
   #clock{letter-spacing:0}
 }
 main{max-width:900px;margin:auto;padding:20px}
@@ -141,11 +149,13 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
   </a>
   <strong>V-Tracker <span>iOS</span></strong>
   <div class="header-clock">
-    <time id="calendar"></time>
-    <div class="current-time" aria-live="off">
-      <span id="period" hidden></span>
-      <time id="clock"></time>
-    </div>
+    <button type="button" id="clock-toggle" aria-live="off">
+      <span class="clock-meta"><time id="calendar"></time><span id="zone"></span></span>
+      <span class="current-time">
+        <span id="period" hidden></span>
+        <time id="clock"></time>
+      </span>
+    </button>
     <div id="hour-format" role="radiogroup" aria-label="時間格式">
       <label>
         <input type="radio" name="clock-format" value="12" aria-label="12 小時制">
@@ -176,6 +186,8 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
   const calendar = document.getElementById('calendar');
   const clock = document.getElementById('clock');
   const period = document.getElementById('period');
+  const toggle = document.getElementById('clock-toggle');
+  const zone = document.getElementById('zone');
   const picker = document.getElementById('hour-format');
   const options = picker.querySelectorAll('input');
   const language = document.getElementById('language');
@@ -196,6 +208,30 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
     ja: ['時刻の表示', '12時間表示', '24時間表示'],
     ko: ['시간 표시 방식', '12시간제', '24시간제']
   };
+  const switchHint = {
+    zh: '點一下切換成', cn: '点一下切换到', en: 'Switch to',
+    ja: 'タップして切り替え', ko: '탭해서 전환'
+  };
+  let previousOffset;
+  let previousZoneCheck;
+
+  function updateZone(now) {
+    const offset = -now.getTimezoneOffset();
+    const minute = Math.floor(now.getTime() / 60000);
+    if (offset === previousOffset && minute === previousZoneCheck) return;
+    previousOffset = offset;
+    previousZoneCheck = minute;
+    const abs = Math.abs(offset);
+    const minutes = abs % 60;
+    const utc = 'UTC' + (offset < 0 ? '−' : '+') + Math.floor(abs / 60) + (minutes ? ':' + two(minutes) : '');
+    let name = '';
+    try { name = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+    const label = name === 'Asia/Tokyo' && offset === 540 ? 'JST' : utc;
+    if (zone.textContent !== label) zone.textContent = label;
+    zone.title = name ? name + ' · ' + utc : utc;
+    zone.setAttribute('aria-label', label === 'JST' ? label + ' ' + utc : utc);
+  }
+
   let mode = '24';
   let nextTick;
   try { if (localStorage.getItem(storageKey) === '12') mode = '12'; } catch {}
@@ -204,6 +240,7 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
     clearTimeout(nextTick);
     if (document.hidden) return;
     const now = new Date();
+    updateZone(now);
     const date = [now.getFullYear(), two(now.getMonth() + 1), two(now.getDate())];
     const isoDate = date.join('-');
     if (calendar.dateTime !== isoDate) {
@@ -229,6 +266,9 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
 
   function syncControls() {
     const names = controls[language.value] || controls.zh;
+    const nextMode = names[mode === '12' ? 2 : 1];
+    toggle.title = (switchHint[language.value] || switchHint.zh) + ' ' + nextMode;
+    toggle.setAttribute('aria-description', toggle.title);
     picker.setAttribute('aria-label', names[0]);
     options.forEach((option, i) => {
       option.checked = option.value === mode;
@@ -238,11 +278,14 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
     update();
   }
 
-  picker.addEventListener('change', event => {
-    mode = event.target.value;
+  function selectMode(value) {
+    mode = value;
     try { localStorage.setItem(storageKey, mode); } catch {}
-    update();
-  });
+    syncControls();
+  }
+
+  toggle.addEventListener('click', () => selectMode(mode === '12' ? '24' : '12'));
+  picker.addEventListener('change', event => selectMode(event.target.value));
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) {
       mode = event.newValue === '12' ? '12' : '24';
@@ -250,9 +293,13 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
     }
   });
   document.addEventListener('vtrackerlanguagechange', syncControls);
-  document.addEventListener('visibilitychange', update);
+  function resume() {
+    previousZoneCheck = undefined;
+    update();
+  }
+  document.addEventListener('visibilitychange', resume);
   window.addEventListener('pageshow', syncControls);
-  window.addEventListener('focus', update);
+  window.addEventListener('focus', resume);
   syncControls();
 })();
 </script>
