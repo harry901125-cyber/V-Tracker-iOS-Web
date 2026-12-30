@@ -148,6 +148,11 @@ p{line-height:1.8;color:var(--secondary)}
 .status{color:var(--purple);text-align:right}
 .center{text-align:center}
 footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
+
+.vt-privacy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font:600 .9375rem/1.5 system-ui,sans-serif;letter-spacing:normal;color:#d0bdff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+.vt-privacy:hover{color:#fff}
+.vt-privacy:focus-visible{outline:2px solid #d0bdff;outline-offset:2px;border-radius:6px}
+footer .vt-privacy{margin-top:5px}
 </style>
 </head>
 <body>
@@ -361,7 +366,7 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
   <a id="androidLink" class="button" href="https://harry901125-cyber.github.io/VTracker-Web/" data-i18n="android">Android 版本</a>
 </section>
 </main>
-<footer>© 2026 V-Tracker · iOS / iPadOS</footer>
+<footer>© 2026 V-Tracker · iOS / iPadOS<br><a class="vt-privacy" data-policy href="../privacy.html" rel="privacy-policy">隱私權政策</a></footer>
 <script>
 const translations = {
   "zh": {
@@ -468,6 +473,10 @@ function changeLanguage(lang) {
   });
   document.querySelector(".home").title = selected.home;
   document.documentElement.lang = ({zh:"zh-Hant",cn:"zh-Hans",en:"en",ja:"ja",ko:"ko"})[lang] || "zh-Hant";
+  const policy = document.querySelector("[data-policy]");
+  const locale = document.documentElement.lang;
+  policy.textContent = ({"zh-Hant": "隱私權政策", "zh-Hans": "隐私权政策", "en": "Privacy Policy", "ja": "プライバシーポリシー", "ko": "개인정보 처리방침"})[locale];
+  policy.href = "../privacy.html" + (locale === "zh-Hant" ? "" : "?lang=" + encodeURIComponent(locale));
   document.dispatchEvent(new Event("vtrackerlanguagechange"));
   try { localStorage.setItem("vtrackerLanguage",lang); } catch {}
 }
