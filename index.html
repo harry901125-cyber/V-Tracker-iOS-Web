@@ -361,7 +361,25 @@ footer{padding:30px;text-align:center;color:var(--secondary);font-size:13px}
   <a id="androidLink" class="button" href="https://harry901125-cyber.github.io/VTracker-Web/" data-i18n="android">Android 版本</a>
 </section>
 </main>
-<footer>© 2026 V-Tracker · iOS / iPadOS</footer>
+<footer>© <span id="copyright-year">2027</span> V-Tracker · iOS / iPadOS</footer>
+<script>
+(() => {
+  const year = document.getElementById("copyright-year");
+  let timer;
+  function updateYear() {
+    clearTimeout(timer);
+    const now = new Date();
+    year.textContent = now.getFullYear();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    timer = setTimeout(updateYear, midnight - now + 50);
+  }
+  updateYear();
+  window.addEventListener("pageshow", updateYear);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateYear();
+  });
+})();
+</script>
 <script>
 const translations = {
   "zh": {
